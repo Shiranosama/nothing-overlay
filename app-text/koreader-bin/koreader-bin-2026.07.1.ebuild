@@ -14,7 +14,7 @@ SRC_URI="
 		https://github.com/koreader/koreader/releases/download/v${PV}/${BIN_PN}-linux-x86_64-v${PV}.tar.xz -> ${P}.tar.xz
 	)
 "
-LICENSE="AGPL-3.0"
+LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="-* amd64"
 RESTRICT="mirror strip"

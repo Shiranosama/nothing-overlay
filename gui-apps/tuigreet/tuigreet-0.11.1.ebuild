@@ -288,7 +288,7 @@ SRC_URI="
 	${CARGO_CRATE_URIS}
 "
 
-LICENSE="GPL-3.0"
+LICENSE="GPL-3"
 # Dependent crate licenses
 LICENSE+=" Apache-2.0 CC0-1.0 GPL-3 ISC MIT MPL-2.0 Unicode-3.0 ZLIB"
 SLOT="0"
