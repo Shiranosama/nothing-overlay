@@ -5,17 +5,18 @@ EAPI=8
 inherit go-module
 
 DESCRIPTION="Hister is a private search engine for the pages you visit and the files you keep"
-HOMEPAGE="https://hister.org/"
+HOMEPAGE="https://nogon.eu/"
 SRC_URI="
-	https://github.com/asciimoo/hister/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/asciimoo/nogon/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Rannesama/my-portage-deps/releases/download/${P}/${P}-deps.tar.xz
 	https://github.com/Rannesama/my-portage-deps/releases/download/${P}/${P}-npm-cache.tar.xz
 "
 
-LICENSE="AGPL-3.0+"
+LICENSE="AGPL-3+"
 SLOT="0"
 KEYWORDS="-* amd64"
 
+IUSE="doc"
 DEPEND=""
 RDEPEND="${DEPEND}"
 BDEPEND="
@@ -46,12 +47,12 @@ src_compile() {
 	CGO_ENABLED=1 \
 	ego build \
 		$BUILD_FLAGS \
-		-o dist/hister \
+		-o dist/nogon \
 		.
 }
 
 src_install() {
-	dobin dist/hister
+	dobin dist/nogon
 	if use doc ; then
 		einstalldocs
 	fi

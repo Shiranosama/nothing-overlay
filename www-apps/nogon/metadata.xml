@@ -6,6 +6,6 @@
 		<name>Shiranosama</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="github">asciimoo/hister</remote-id>
+		<remote-id type="github">asciimoo/nogon</remote-id>
 	</upstream>
 </pkgmetadata>
