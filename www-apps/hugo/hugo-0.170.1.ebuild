@@ -12,12 +12,12 @@ SRC_URI="
 	https://github.com/Rannesama/my-portage-deps/releases/download/${P}/${P}-deps.tar.xz
 "
 
-LICENSE="Apache-2.0 BSD BSD-2 MIT MPL-2.0 Unlicense"
+LICENSE="Apache-2.0 BSD BSD-2 ISC MIT MPL-2.0 Unlicense"
 SLOT="0"
 KEYWORDS="-* amd64"
 # Although there is a full test workflow in Github repo,
 # but I don't need it, so I won't write one.
-IUSE="+deploy doc +extended"
+IUSE="+deploy doc"
 
 # Dart Sass is required to transpile Sass to CSS
 # when using the latest features of the Sass language.
@@ -32,29 +32,15 @@ RESTRICT="mirror"
 
 src_compile() {
 	mkdir -pv bin || die
-	
-	export CGO_CFLAGS="${CFLAGS}"
-	export CGO_CPPFLAGS="${CPPFLAGS}"
-	export CGO_CXXFLAGS="${CXXFLAGS}"
-	export CGO_LDFLAGS="${LDFLAGS}"
 
 	# New in v0.159.2: alone deploy version
-	if use deploy && ! use extended ; then
+	# Extended removed in v0.170.0
+	if use deploy ; then
 		CGO_ENABLED=0 \
 		ego build -tags withdeploy \
 		-ldflags "-X github.com/gohugoio/hugo/common/hugo.vendorInfo=gentoo:${PVR}" \
 		-o "${S}/bin/hugo"
-	elif use extended && ! use deploy ; then
-		CGO_ENABLED=1 \
-		ego build -tags extended \
-		-ldflags "-X github.com/gohugoio/hugo/common/hugo.vendorInfo=gentoo:${PVR}" \
-		-o "${S}/bin/hugo"
-	elif use extended && use deploy ; then
-		CGO_ENABLED=1 \
-		ego build -tags extended,withdeploy \
-		-ldflags "-X github.com/gohugoio/hugo/common/hugo.vendorInfo=gentoo:${PVR}" \
-		-o "${S}/bin/hugo"
-	elif ! use extended && ! use deploy ; then
+	else
 		CGO_ENABLED=0 \
 		ego build \
 		-ldflags "-X github.com/gohugoio/hugo/common/hugo.vendorInfo=gentoo:${PVR}" \

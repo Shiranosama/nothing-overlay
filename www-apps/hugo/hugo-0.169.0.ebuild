@@ -12,7 +12,7 @@ SRC_URI="
 	https://github.com/Rannesama/my-portage-deps/releases/download/${P}/${P}-deps.tar.xz
 "
 
-LICENSE="Apache-2.0 BSD BSD-2 MIT MPL-2.0 Unlicense"
+LICENSE="Apache-2.0 BSD BSD-2 ISC MIT MPL-2.0 Unlicense"
 SLOT="0"
 KEYWORDS="-* amd64"
 # Although there is a full test workflow in Github repo,
