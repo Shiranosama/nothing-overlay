@@ -10,6 +10,5 @@
 	</upstream>
 	<use>
 		<flag name="deploy">To build and install the deploy edition</flag>
-		<flag name="extended">To build and install the extended edition</flag>
 	</use>
 </pkgmetadata>
