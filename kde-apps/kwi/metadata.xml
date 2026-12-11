@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>mufeng319@gmail.com</email>
+		<name>Shiranosama</name>
+	</maintainer>
+	<upstream>
+		<bugs-to>https://bugs.kde.org/enter_bug.cgi?product=kwi</bugs-to>
+		<remote-id type="kde-invent">utilities/kwi</remote-id>
+	</upstream>
+</pkgmetadata>
